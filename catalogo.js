@@ -48,19 +48,19 @@ const PRODUCTOS = [
     "customPrice": 140000,
     "stock": null,
     "custom": "sí",
-    "description": "Set de viaje en tonos verde oliva y crema."
+    "description": "Set de viaje en tonos verde oliva y crema. La personalización de la fotografía es un ejemplo de un pedido anterior."
   },
   {
     "id": "GP-S02",
     "group": "sets",
-    "name": "Mind Club · Rojo",
+    "name": "Rojo",
     "image": "images/sets/Set de accesorios rojos Mind Club.png",
     "category": "Set de accesorios",
     "price": 130000,
     "customPrice": 140000,
     "stock": null,
     "custom": "sí",
-    "description": "Set de accesorios rojo Mind Club."
+    "description": "Set de accesorios rojo. La personalización de la fotografía es un ejemplo de un pedido anterior."
   },
   {
     "id": "GP-C01",
