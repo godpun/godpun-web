@@ -1659,3 +1659,211 @@ button {
         margin-bottom: 18px;
     }
 }
+
+
+/* =========================================================
+   CÓMO PEDIR — REDISEÑO EDITORIAL CON ACCIONES
+========================================================= */
+.how-to {
+    position: relative;
+    overflow: hidden;
+    padding: 105px 7vw 85px;
+    background: #eee9e1;
+}
+.how-to::before {
+    content: "GP";
+    position: absolute;
+    right: -22px;
+    top: 70px;
+    color: rgba(184,155,94,.07);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(180px, 28vw, 390px);
+    line-height: .8;
+    pointer-events: none;
+}
+.how-to-topline {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid rgba(31,31,31,.16);
+    color: #8c7958;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+.how-to-layout {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(260px, .82fr) minmax(0, 1.5fr);
+    gap: clamp(35px, 6vw, 95px);
+    align-items: center;
+    padding: 85px 0 90px;
+}
+.how-to-heading {
+    max-width: 440px;
+    text-align: left;
+    margin: 0;
+}
+.how-to-heading .section-label { margin-bottom: 24px; }
+.how-to-heading h2 {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(48px, 5.3vw, 76px);
+    font-weight: 400;
+    line-height: .94;
+    letter-spacing: -.045em;
+    margin: 0 0 26px;
+}
+.how-to-heading h2 em { color: #a68a55; font-weight: 400; }
+.how-to-heading > p:not(.section-label) {
+    max-width: 390px;
+    margin: 0 0 30px;
+    color: #686158;
+    font-size: 14px;
+    line-height: 1.9;
+}
+.how-to-main-button {
+    gap: 25px;
+    min-width: 235px;
+    background: #1f1f1f;
+}
+.how-to-main-button span, .how-to-bottom-button span { font-size: 16px; }
+.how-to-note {
+    display: block;
+    margin-top: 18px;
+    color: #8c8378;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    max-width: none;
+    margin: 0;
+}
+.step-card {
+    position: relative;
+    min-height: 245px;
+    padding: 25px 25px 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    background: rgba(248,245,241,.88);
+    border: 1px solid rgba(184,155,94,.25);
+    transition: transform .3s ease, box-shadow .3s ease, background .3s ease;
+}
+.step-card:hover {
+    transform: translateY(-5px);
+    background: #fffdfa;
+    box-shadow: 0 16px 35px rgba(57,45,29,.08);
+}
+.step-card-top {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+.step-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 39px;
+    height: 39px;
+    margin: 0;
+    border: 1px solid rgba(184,155,94,.55);
+    border-radius: 50%;
+    color: #9c804b;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 19px;
+}
+.step-symbol {
+    color: #b89b5e;
+    font-size: 22px;
+}
+.step-card h3 {
+    margin: 0 0 9px;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 27px;
+    font-weight: 400;
+    line-height: 1.1;
+}
+.step-card p {
+    max-width: 270px;
+    margin: 0 0 22px;
+    color: #706a62;
+    font-size: 12px;
+    line-height: 1.75;
+}
+.step-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: auto;
+    padding-bottom: 5px;
+    border-bottom: 1px solid #b89b5e;
+    color: #514532;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 1.3px;
+    transition: gap .25s ease, color .25s ease;
+}
+.step-link:hover { gap: 23px; color: #a1844d; }
+.step-card-featured {
+    background: #262522;
+    border-color: #262522;
+    color: #fff;
+}
+.step-card-featured:hover { background: #34312b; }
+.step-card-featured .step-number {
+    color: #d3bb8c;
+    border-color: rgba(211,187,140,.55);
+}
+.step-card-featured .step-symbol { color: #d3bb8c; }
+.step-card-featured p { color: #c7c0b5; }
+.step-card-featured .step-link { color: #e1c995; border-color: #b89b5e; }
+.how-to-bottom {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    padding: 25px 30px;
+    background: #e3dbcf;
+}
+.how-to-bottom > span {
+    color: #927849;
+    font-size: 9px;
+    letter-spacing: 1.8px;
+}
+.how-to-bottom p {
+    margin: 0;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 25px;
+}
+.how-to-bottom-button {
+    min-width: 230px;
+    gap: 18px;
+}
+@media (max-width: 900px) {
+    .how-to-layout { grid-template-columns: 1fr; gap: 45px; padding: 65px 0; }
+    .how-to-heading { max-width: 650px; }
+    .how-to-heading > p:not(.section-label) { max-width: 560px; }
+}
+@media (max-width: 600px) {
+    .how-to { padding: 75px 6vw 55px; }
+    .how-to-topline { font-size: 8px; letter-spacing: 1.2px; }
+    .how-to-layout { padding: 55px 0 50px; gap: 35px; }
+    .how-to-heading h2 { font-size: 49px; }
+    .steps-grid { grid-template-columns: 1fr; gap: 11px; }
+    .step-card { min-height: 0; padding: 22px; }
+    .step-card-top { margin-bottom: 15px; }
+    .step-card p { max-width: 100%; }
+    .how-to-bottom { align-items: flex-start; flex-direction: column; padding: 24px; gap: 13px; }
+    .how-to-bottom p { font-size: 23px; }
+    .how-to-bottom-button { width: 100%; }
+}
