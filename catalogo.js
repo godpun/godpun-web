@@ -1,0 +1,128 @@
+// CATÁLOGO GOD PUN — edita aquí precios, fotos, opciones y stock.
+// stock: null = por confirmar, 0 = agotado, 1 o más = unidades disponibles.
+// custom: "sí", "no" o "consultar". Los precios están expresados en COP.
+const PRODUCTOS = [
+  {
+    "id": "GP-R01",
+    "group": "rinoneras",
+    "name": "Diseño 01",
+    "image": "images/rinoneras/IMG_3141a.jpg",
+    "category": "Riñonera",
+    "price": 70000,
+    "from": true,
+    "stock": null,
+    "custom": "consultar",
+    "description": "Riñonera artesanal God Pun, referencia 01."
+  },
+  {
+    "id": "GP-R02",
+    "group": "rinoneras",
+    "name": "Diseño 02",
+    "image": "images/rinoneras/IMG_9839abb.jpg",
+    "category": "Riñonera",
+    "price": 70000,
+    "from": true,
+    "stock": null,
+    "custom": "consultar",
+    "description": "Riñonera artesanal God Pun, referencia 02."
+  },
+  {
+    "id": "GP-R03",
+    "group": "rinoneras",
+    "name": "Diseño 03",
+    "image": "images/rinoneras/IMG_9843a.jpg",
+    "category": "Riñonera",
+    "price": 70000,
+    "from": true,
+    "stock": null,
+    "custom": "consultar",
+    "description": "Riñonera artesanal God Pun, referencia 03."
+  },
+  {
+    "id": "GP-S01",
+    "group": "sets",
+    "name": "Verde oliva & crema",
+    "image": "images/sets/Set de viaje verde oliva con crema.png",
+    "category": "Set de viaje",
+    "price": 130000,
+    "customPrice": 140000,
+    "stock": null,
+    "custom": "sí",
+    "description": "Set de viaje en tonos verde oliva y crema."
+  },
+  {
+    "id": "GP-S02",
+    "group": "sets",
+    "name": "Mind Club · Rojo",
+    "image": "images/sets/Set de accesorios rojos Mind Club.png",
+    "category": "Set de accesorios",
+    "price": null,
+    "stock": null,
+    "custom": "consultar",
+    "description": "Set de accesorios rojo Mind Club. Consulta el contenido, precio y opciones."
+  },
+  {
+    "id": "GP-C01",
+    "group": "cosmetiqueras",
+    "name": "Animal print",
+    "image": null,
+    "category": "Cosmetiquera",
+    "price": 60000,
+    "stock": null,
+    "unique": true,
+    "custom": "no",
+    "description": "Pieza única, tal como fue creada. No admite modificaciones ni personalización. Consulta para ver su foto y confirmar si sigue disponible."
+  }
+];
+const GRUPOS = [
+ {id:"rinoneras",name:"Riñoneras",description:"Libertad para moverte. Piezas prácticas con carácter propio."},
+ {id:"sets",name:"Sets y accesorios",description:"Todo en su lugar, para que disfrutes el camino."},
+ {id:"cosmetiqueras",name:"Cosmetiqueras",description:"Pequeñas piezas que hacen la diferencia."}
+];
+const escapeHTML = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const moneda = n => "$" + new Intl.NumberFormat("es-CO").format(n);
+const precio = p => p.price === null ? "Precio a consultar" : (p.from ? "Desde " : "") + moneda(p.price);
+const enlace = texto => "https://wa.me/573018967968?text=" + encodeURIComponent(texto);
+function mensaje(p,personalizado=false) {
+  const opcion=personalizado ? " con personalización ("+moneda(p.customPrice)+")" : p.customPrice ? " sin personalización ("+moneda(p.price)+")" : "";
+  return "Hola, God Pun. Me interesa "+p.category+" "+p.name+" ("+p.id+")"+opcion+". ¿Me confirmas disponibilidad, precio final y entrega?"+(!p.image?" ¿Me compartes una foto?":"");
+}
+function tarjeta(p) {
+  const stock=p.stock===null?"Disponibilidad por confirmar":p.stock===0?"Agotado":p.stock===1?"1 unidad disponible":p.stock+" unidades disponibles";
+  const estado=p.stock===0?"sold":p.stock===null?"check":"available";
+  const custom=p.custom==="sí"?"Personalizable":p.custom==="no"?"Sin personalización":"Personalización según referencia";
+  const image=p.image ? '<a class="real-piece-image" href="'+encodeURI(p.image)+'" target="_blank" rel="noopener" aria-label="Ampliar foto de '+escapeHTML(p.name)+'"><img src="'+encodeURI(p.image)+'" alt="'+escapeHTML(p.category+" "+p.name)+'" loading="lazy" decoding="async"></a>' : "";
+  const opciones=p.customPrice && p.stock!==0 ? '<label class="product-option">Elige tu versión<select data-product="'+p.id+'" aria-label="Versión de '+escapeHTML(p.name)+'"><option value="base">Sin personalización · '+moneda(p.price)+'</option><option value="custom">Personalizada · '+moneda(p.customPrice)+'</option></select></label>' : "";
+  const accion=p.stock===0 ? '<span class="product-sold">Pieza agotada</span>' : '<a class="real-piece-link" data-order="'+p.id+'" href="'+enlace(mensaje(p))+'" target="_blank" rel="noopener">'+(!p.image?"Solicitar foto y disponibilidad":p.stock===null?"Consultar y pedir":"Pedir por WhatsApp")+'</a>';
+  return '<article class="real-piece-card'+(!p.image?' text-product':'')+'" data-id="'+p.id+'">'+image+'<div class="product-body"><div class="product-tags"><span class="stock-tag '+estado+'">'+stock+'</span>'+(p.unique?'<span class="stock-tag unique">Pieza única</span>':'')+'</div><div class="real-piece-info"><div><p>'+escapeHTML(p.category)+' · '+p.id+'</p><h3>'+escapeHTML(p.name)+'</h3></div><span data-price="'+p.id+'">'+precio(p)+'</span></div><p class="product-copy">'+escapeHTML(p.description)+'</p><p class="product-stock">'+custom+'</p>'+opciones+accion+'</div></article>';
+}
+const root = document.getElementById("catalogProducts");
+const filtro = document.getElementById("catalogFilter");
+if (root && filtro) {
+  root.innerHTML=GRUPOS.map(g=>'<section class="catalog-group" id="'+g.id+'" aria-labelledby="heading-'+g.id+'"><div class="catalog-group-heading"><div><h2 id="heading-'+g.id+'">'+g.name+'</h2><p class="catalog-group-copy">'+g.description+'</p></div></div><div class="real-pieces-grid">'+PRODUCTOS.filter(p=>p.group===g.id).map(tarjeta).join("")+'</div></section>').join("");
+  function filtrar() {
+    let n=0;
+    for(const p of PRODUCTOS) {
+      const mostrar=filtro.value==="all" || (filtro.value==="available" && p.stock>0) || (filtro.value==="unique" && p.unique) || (filtro.value==="custom" && p.custom!=="no" && p.stock!==0);
+      const card=root.querySelector('[data-id="'+p.id+'"]');
+      card.hidden=!mostrar;
+      if(mostrar) n++;
+    }
+    for(const g of GRUPOS) {
+      const el=document.getElementById(g.id);
+      el.hidden=!el.querySelector(".real-piece-card:not([hidden])");
+    }
+    document.getElementById("catalogEmpty").hidden=n!==0;
+    document.getElementById("catalogResult").textContent=n+" "+(n===1?"pieza":"piezas");
+  }
+  filtro.addEventListener("change",filtrar);
+  document.querySelectorAll(".catalog-categories a").forEach(a=>a.addEventListener("click",()=>{filtro.value="all";filtrar();}));
+  root.addEventListener("change",e=>{
+    const id=e.target.dataset.product;
+    if(!id) return;
+    const p=PRODUCTOS.find(x=>x.id===id), personalizado=e.target.value==="custom";
+    root.querySelector('[data-price="'+id+'"]').textContent=moneda(personalizado?p.customPrice:p.price);
+    root.querySelector('[data-order="'+id+'"]').href=enlace(mensaje(p,personalizado));
+  });
+  filtrar();
+}
