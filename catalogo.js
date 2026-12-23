@@ -56,10 +56,11 @@ const PRODUCTOS = [
     "name": "Mind Club · Rojo",
     "image": "images/sets/Set de accesorios rojos Mind Club.png",
     "category": "Set de accesorios",
-    "price": null,
+    "price": 130000,
+    "customPrice": 140000,
     "stock": null,
-    "custom": "consultar",
-    "description": "Set de accesorios rojo Mind Club. Consulta el contenido, precio y opciones."
+    "custom": "sí",
+    "description": "Set de accesorios rojo Mind Club."
   },
   {
     "id": "GP-C01",
