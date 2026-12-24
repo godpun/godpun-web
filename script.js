@@ -72,31 +72,5 @@ if ("IntersectionObserver" in window) {
 }
 
 
-;(() => {
- const photo=document.getElementById("heroPhoto");
- if(!photo)return;
- const slides=[["hero.jpg","Riñonera personalizada God Pun"],["images/sets/Set de viaje verde oliva con crema.png","Set verde oliva y crema"],["images/rinoneras/IMG_9843a.jpg","Riñonera artesanal God Pun"]];
- const pause=document.getElementById("heroPause");
- let current=0, timer, paused=matchMedia("(prefers-reduced-motion: reduce)").matches;
- const loaded=new Map([[0,photo]]);
- const pending=slides.slice(1).map(([src,alt],n)=>new Promise(resolve=>{
-  const img=new Image();img.onload=()=>{loaded.set(n+1,img);resolve()};img.onerror=resolve;img.src=src;
- }));
- function show(direction){
-  const ready=[...loaded.keys()].sort((a,b)=>a-b);
-  if(ready.length<2)return;
-  current=ready[(ready.indexOf(current)+direction+ready.length)%ready.length];
-  photo.src=slides[current][0];photo.alt=slides[current][1];
- }
- function schedule(){
-  clearTimeout(timer);
-  pause.textContent=paused?"▶":"Ⅱ";
-  pause.setAttribute("aria-label",paused?"Reanudar rotación":"Pausar rotación");
-  if(!paused&&!document.hidden)timer=setTimeout(()=>{show(1);schedule()},6000);
- }
- document.getElementById("heroPrev").onclick=()=>{show(-1);schedule()};
- document.getElementById("heroNext").onclick=()=>{show(1);schedule()};
- pause.onclick=()=>{paused=!paused;schedule()};
- document.addEventListener("visibilitychange",schedule);
- schedule();
-})();
+
+// Portada fija hasta contar con las nuevas fotografías de colección.

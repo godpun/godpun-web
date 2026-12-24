@@ -2217,3 +2217,15 @@ html { scroll-padding-top: 104px; }
 .product-gallery button[aria-pressed="true"] { background: #282521; color: white; border-color: #282521; }
 
 .stock-tag.material { color: #4c543b; background: #e6e9d9; }
+
+/* Identidad visible y portada editorial */
+.header .brand { display: inline-flex; align-items: center; gap: 12px; flex-shrink: 0; text-decoration: none; }
+.brand-mark { width: 64px; height: 68px; position: relative; display: block; overflow: hidden; flex-shrink: 0; }
+.header .brand .brand-mark img { position: absolute; left: 50%; top: 50%; width: 118px; height: auto; max-width: none; max-height: none; transform: translate(-50%,-50%); filter: brightness(.68) saturate(1.14); }
+.brand-wordmark { color: #282521; font-family: "Cormorant Garamond", Georgia, serif; font-size: 23px; font-weight: 500; letter-spacing: 3px; line-height: 1; white-space: nowrap; }
+.hero { grid-template-columns: 42% 58%; min-height: 0; }
+.hero-content { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: clamp(32px,4vw,68px); }
+.hero h1 { font-size: clamp(44px,5.3vw,80px); }
+.hero-image { min-height: 0; height: clamp(420px,48vw,650px); background: #f0eeea; }
+.hero-image img { object-fit: cover; object-position: center; }
+@media(max-width:900px) { .header .brand { gap: 8px; }.brand-mark { width: 52px; height: 57px; }.header .brand .brand-mark img { width: 100px; }.brand-wordmark { font-size: 20px; letter-spacing: 2px; }.hero { grid-template-columns: 1fr; }.hero-content { padding: 40px 7vw; }.hero-image { height: auto; aspect-ratio: 3 / 2; } }

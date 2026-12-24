@@ -110,6 +110,25 @@ const PRODUCTOS = [
     "fabricAvailable": true,
     "custom": "sí",
     "description": "Riñonera de pana labrada estilo militar. Tenemos tela disponible para confeccionar una nueva pieza, con o sin personalización."
+  },
+  {
+    "id": "GP-CC-002",
+    "group": "cuero",
+    "name": "Marrón",
+    "category": "Cosmetiquera de cuero",
+    "image": "images/cuero/GP-CC-002-01.jpg",
+    "gallery": [
+      "images/cuero/GP-CC-002-01.jpg",
+      "images/cuero/GP-CC-002-02.jpg",
+      "images/cuero/GP-CC-002-03.jpg",
+      "images/cuero/GP-CC-002-04.jpg"
+    ],
+    "price": 160000,
+    "stock": null,
+    "custom": "sí",
+    "size": "Medidas por confirmar",
+    "leadTime": "Confección bajo pedido: hasta 7 días hábiles.",
+    "description": "Cosmetiquera artesanal de cuero marrón con monograma GP. La última fotografía muestra un ejemplo de personalización de un pedido anterior."
   }
 ];
 const GRUPOS = [
@@ -130,7 +149,7 @@ function tarjeta(p) {
   const stock=p.stock===null?(p.fabricAvailable?"Stock terminado por confirmar":"Disponibilidad por confirmar"):p.stock===0?(p.fabricAvailable?"Sin piezas terminadas":"Agotado"):p.stock===1?"1 unidad lista":p.stock+" unidades listas";
   const estado=p.stock===0&&!p.fabricAvailable?"sold":p.stock>0?"available":"check";
   const permitePedir=p.stock!==0 || p.fabricAvailable;
-  const custom=p.custom==="sí"?"Personalización antes de confeccionar · Máx. 4 días":p.custom==="no"?"Sin personalización":"Consultar posibilidad de personalización";
+  const custom=p.custom==="sí"?(p.group==="cuero"?"Personalización bajo pedido":"Personalización antes de confeccionar · Máx. 4 días"):p.custom==="no"?"Sin personalización":"Consultar posibilidad de personalización";
   const image=p.image ? '<a class="real-piece-image" href="'+encodeURI(p.image)+'" target="_blank" rel="noopener" aria-label="Ampliar foto de '+escapeHTML(p.name)+'"><img src="'+encodeURI(p.image)+'" alt="'+escapeHTML(p.category+" "+p.name)+'" loading="lazy" decoding="async"></a>' : "";
   const galeria=p.gallery && p.gallery.length>1 ? '<div class="product-gallery" role="group" aria-label="Vistas de '+escapeHTML(p.name)+'"><span>Vistas</span>'+p.gallery.map((foto,i)=>'<button type="button" data-gallery="'+p.id+'" data-view="'+i+'" aria-label="Mostrar vista '+(i+1)+'" aria-pressed="'+(i===0)+'">'+(i+1)+'</button>').join("")+'</div>' : "";
   const opciones=p.customPrice && permitePedir ? '<label class="product-option">Elige tu versión<select data-product="'+p.id+'" aria-label="Versión de '+escapeHTML(p.name)+'"><option value="base">Sin personalización · '+moneda(p.price)+'</option><option value="custom">Personalizada · '+moneda(p.customPrice)+'</option></select></label>' : "";
