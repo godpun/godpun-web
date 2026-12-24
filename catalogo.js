@@ -73,12 +73,29 @@ const PRODUCTOS = [
     "unique": true,
     "custom": "no",
     "description": "Pieza única, tal como fue creada. No admite modificaciones ni personalización. Consulta para ver su foto y confirmar si sigue disponible."
+  },
+  {
+    "id": "GP-CC-001",
+    "group": "cuero",
+    "name": "Negro",
+    "image": "images/cuero/GP-CC-001-01.jpg",
+    "gallery": [
+      "images/cuero/GP-CC-001-01.jpg",
+      "images/cuero/GP-CC-001-02.jpg",
+      "images/cuero/GP-CC-001-03.jpg"
+    ],
+    "category": "Cosmetiquera de cuero",
+    "price": null,
+    "stock": null,
+    "custom": "consultar",
+    "description": "Cosmetiquera artesanal de cuero negro. Explora las tres vistas para conocer la pieza."
   }
 ];
 const GRUPOS = [
  {id:"rinoneras",name:"Riñoneras",description:"Libertad para moverte. Piezas prácticas con carácter propio."},
  {id:"sets",name:"Sets y accesorios",description:"Todo en su lugar, para que disfrutes el camino."},
- {id:"cosmetiqueras",name:"Cosmetiqueras",description:"Pequeñas piezas que hacen la diferencia."}
+ {id:"cosmetiqueras",name:"Cosmetiqueras",description:"Pequeñas piezas que hacen la diferencia."},
+ {id:"cuero",name:"Línea de cuero",description:"Accesorios artesanales en cuero."}
 ];
 const escapeHTML = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const moneda = n => "$" + new Intl.NumberFormat("es-CO").format(n);
@@ -93,9 +110,10 @@ function tarjeta(p) {
   const estado=p.stock===0?"sold":p.stock===null?"check":"available";
   const custom=p.custom==="sí"?"Personalizable":p.custom==="no"?"Sin personalización":"Personalización según referencia";
   const image=p.image ? '<a class="real-piece-image" href="'+encodeURI(p.image)+'" target="_blank" rel="noopener" aria-label="Ampliar foto de '+escapeHTML(p.name)+'"><img src="'+encodeURI(p.image)+'" alt="'+escapeHTML(p.category+" "+p.name)+'" loading="lazy" decoding="async"></a>' : "";
+  const galeria=p.gallery && p.gallery.length>1 ? '<div class="product-gallery" role="group" aria-label="Vistas de '+escapeHTML(p.name)+'"><span>Vistas</span>'+p.gallery.map((foto,i)=>'<button type="button" data-gallery="'+p.id+'" data-view="'+i+'" aria-label="Mostrar vista '+(i+1)+'" aria-pressed="'+(i===0)+'">'+(i+1)+'</button>').join("")+'</div>' : "";
   const opciones=p.customPrice && p.stock!==0 ? '<label class="product-option">Elige tu versión<select data-product="'+p.id+'" aria-label="Versión de '+escapeHTML(p.name)+'"><option value="base">Sin personalización · '+moneda(p.price)+'</option><option value="custom">Personalizada · '+moneda(p.customPrice)+'</option></select></label>' : "";
   const accion=p.stock===0 ? '<span class="product-sold">Pieza agotada</span>' : '<a class="real-piece-link" data-order="'+p.id+'" href="'+enlace(mensaje(p))+'" target="_blank" rel="noopener">'+(!p.image?"Solicitar foto y disponibilidad":p.stock===null?"Consultar y pedir":"Pedir por WhatsApp")+'</a>';
-  return '<article class="real-piece-card'+(!p.image?' text-product':'')+'" data-id="'+p.id+'">'+image+'<div class="product-body"><div class="product-tags"><span class="stock-tag '+estado+'">'+stock+'</span>'+(p.unique?'<span class="stock-tag unique">Pieza única</span>':'')+'</div><div class="real-piece-info"><div><p>'+escapeHTML(p.category)+' · '+p.id+'</p><h3>'+escapeHTML(p.name)+'</h3></div><span data-price="'+p.id+'">'+precio(p)+'</span></div><p class="product-copy">'+escapeHTML(p.description)+'</p><p class="product-stock">'+custom+'</p>'+opciones+accion+'</div></article>';
+  return '<article class="real-piece-card'+(!p.image?' text-product':'')+'" data-id="'+p.id+'">'+image+galeria+'<div class="product-body"><div class="product-tags"><span class="stock-tag '+estado+'">'+stock+'</span>'+(p.unique?'<span class="stock-tag unique">Pieza única</span>':'')+'</div><div class="real-piece-info"><div><p>'+escapeHTML(p.category)+' · '+p.id+'</p><h3>'+escapeHTML(p.name)+'</h3></div><span data-price="'+p.id+'">'+precio(p)+'</span></div><p class="product-copy">'+escapeHTML(p.description)+'</p><p class="product-stock">'+custom+'</p>'+opciones+accion+'</div></article>';
 }
 const root = document.getElementById("catalogProducts");
 const filtro = document.getElementById("catalogFilter");
@@ -118,6 +136,21 @@ if (root && filtro) {
   }
   filtro.addEventListener("change",filtrar);
   document.querySelectorAll(".catalog-categories a").forEach(a=>a.addEventListener("click",()=>{filtro.value="all";filtrar();}));
+  root.addEventListener("click",e=>{
+    const button=e.target.closest("button[data-gallery]");
+    if(!button) return;
+    const p=PRODUCTOS.find(x=>x.id===button.dataset.gallery);
+    const i=Number(button.dataset.view);
+    if(!p?.gallery?.[i]) return;
+    const card=button.closest(".real-piece-card");
+    const link=card.querySelector(".real-piece-image");
+    const img=link.querySelector("img");
+    link.href=encodeURI(p.gallery[i]);
+    img.src=encodeURI(p.gallery[i]);
+    img.alt=p.category+" "+p.name+" — vista "+(i+1);
+    link.setAttribute("aria-label","Ampliar vista "+(i+1)+" de "+p.name);
+    card.querySelectorAll("button[data-gallery]").forEach(b=>b.setAttribute("aria-pressed",String(b===button)));
+  });
   root.addEventListener("change",e=>{
     const id=e.target.dataset.product;
     if(!id) return;
