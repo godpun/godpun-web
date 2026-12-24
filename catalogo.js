@@ -13,7 +13,7 @@ const PRODUCTOS = [
     "from": true,
     "stock": null,
     "custom": "consultar",
-    "description": "Ejemplo de un pedido personalizado. Consulta disponibilidad de material para confeccionar la tuya."
+    "description": "Bordado de un pedido anterior. Material por confirmar."
   },
   {
     "id": "GP-R02",
@@ -25,7 +25,7 @@ const PRODUCTOS = [
     "from": true,
     "stock": null,
     "custom": "consultar",
-    "description": "Ejemplo de un pedido personalizado. Consulta disponibilidad de material para confeccionar la tuya."
+    "description": "Bordado de un pedido anterior. Material por confirmar."
   },
   {
     "id": "GP-R03",
@@ -37,7 +37,7 @@ const PRODUCTOS = [
     "from": true,
     "stock": null,
     "custom": "consultar",
-    "description": "Ejemplo de un pedido personalizado. Consulta disponibilidad de material para confeccionar la tuya."
+    "description": "Bordado de un pedido anterior. Material por confirmar."
   },
   {
     "id": "GP-S01",
@@ -98,18 +98,18 @@ const PRODUCTOS = [
     "group": "rinoneras",
     "name": "Militar",
     "category": "Riñonera",
-    "image": "images/rinoneras/GP-RT-001-01.jpg",
+    "image": "images/rinoneras/GP-RT-001-03.jpg",
     "gallery": [
-      "images/rinoneras/GP-RT-001-01.jpg",
+      "images/rinoneras/GP-RT-001-03.jpg",
       "images/rinoneras/GP-RT-001-02.jpg",
-      "images/rinoneras/GP-RT-001-03.jpg"
+      "images/rinoneras/GP-RT-001-01.jpg"
     ],
     "price": 70000,
     "customPrice": 80000,
     "stock": null,
     "fabricAvailable": true,
     "custom": "sí",
-    "description": "Riñonera en tela estilo militar, con o sin personalización."
+    "description": "Riñonera en tela estilo militar. El bordado de la foto es un ejemplo de personalización."
   },
   {
     "id": "GP-MC-002",

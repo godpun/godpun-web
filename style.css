@@ -2229,3 +2229,20 @@ html { scroll-padding-top: 104px; }
 .hero-image { min-height: 0; height: clamp(420px,48vw,650px); background: #f0eeea; }
 .hero-image img { object-fit: cover; object-position: center; }
 @media(max-width:900px) { .header .brand { gap: 8px; }.brand-mark { width: 52px; height: 57px; }.header .brand .brand-mark img { width: 100px; }.brand-wordmark { font-size: 20px; letter-spacing: 2px; }.hero { grid-template-columns: 1fr; }.hero-content { padding: 40px 7vw; }.hero-image { height: auto; aspect-ratio: 3 / 2; } }
+
+
+/* Riñoneras: cuadrícula equilibrada para las cuatro referencias actuales */
+#rinoneras .real-pieces-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+#rinoneras .real-piece-image { aspect-ratio: 4 / 5; }
+#rinoneras .real-piece-image img { object-fit: contain; }
+#rinoneras .real-piece-info h3 { font-size: clamp(24px, 2.1vw, 30px); line-height: 1.15; overflow-wrap: anywhere; }
+#rinoneras .product-gallery { flex-wrap: wrap; padding: 10px 12px; }
+#rinoneras .product-option select { min-width: 0; }
+@media (min-width: 1200px) {
+  #rinoneras .real-pieces-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  #rinoneras .product-body { padding: 14px; }
+  #rinoneras .real-piece-info h3 { font-size: 24px; }
+}
+@media (max-width: 600px) {
+  #rinoneras .real-pieces-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+}
