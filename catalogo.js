@@ -86,8 +86,10 @@ const PRODUCTOS = [
       "images/cuero/GP-CC-001-03.jpg"
     ],
     "category": "Cosmetiquera de cuero",
-    "price": null,
+    "price": 140000,
     "stock": null,
+    "size": "Medidas por confirmar",
+    "leadTime": "Confección bajo pedido: hasta 7 días hábiles.",
     "custom": "consultar",
     "description": "Cosmetiquera artesanal de cuero negro. Explora las tres vistas para conocer la pieza."
   },
@@ -114,7 +116,7 @@ const GRUPOS = [
  {id:"rinoneras",name:"Riñoneras",description:"Libertad para moverte. Piezas prácticas con carácter propio."},
  {id:"sets",name:"Sets y accesorios",description:"Todo en su lugar, para que disfrutes el camino."},
  {id:"cosmetiqueras",name:"Cosmetiqueras",description:"Pequeñas piezas que hacen la diferencia."},
- {id:"cuero",name:"Línea de cuero",description:"Accesorios artesanales en cuero."}
+ {id:"cuero",name:"Línea de cuero",description:"Accesorios artesanales en cuero. Confección bajo pedido: hasta 7 días hábiles."}
 ];
 const escapeHTML = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const moneda = n => "$" + new Intl.NumberFormat("es-CO").format(n);
@@ -133,7 +135,7 @@ function tarjeta(p) {
   const galeria=p.gallery && p.gallery.length>1 ? '<div class="product-gallery" role="group" aria-label="Vistas de '+escapeHTML(p.name)+'"><span>Vistas</span>'+p.gallery.map((foto,i)=>'<button type="button" data-gallery="'+p.id+'" data-view="'+i+'" aria-label="Mostrar vista '+(i+1)+'" aria-pressed="'+(i===0)+'">'+(i+1)+'</button>').join("")+'</div>' : "";
   const opciones=p.customPrice && permitePedir ? '<label class="product-option">Elige tu versión<select data-product="'+p.id+'" aria-label="Versión de '+escapeHTML(p.name)+'"><option value="base">Sin personalización · '+moneda(p.price)+'</option><option value="custom">Personalizada · '+moneda(p.customPrice)+'</option></select></label>' : "";
   const accion=!permitePedir ? '<span class="product-sold">Pieza agotada</span>' : '<a class="real-piece-link" data-order="'+p.id+'" href="'+enlace(mensaje(p))+'" target="_blank" rel="noopener">'+(!p.image?"Solicitar foto y disponibilidad":p.fabricAvailable?"Pedir bajo pedido":p.stock===null?"Consultar y pedir":"Pedir por WhatsApp")+'</a>';
-  return '<article class="real-piece-card'+(!p.image?' text-product':'')+'" data-id="'+p.id+'">'+image+galeria+'<div class="product-body"><div class="product-tags"><span class="stock-tag '+estado+'">'+stock+'</span>'+(p.fabricAvailable?'<span class="stock-tag material">Tela disponible · Bajo pedido</span>':'')+(p.unique?'<span class="stock-tag unique">Pieza única</span>':'')+'</div><div class="real-piece-info"><div><p>'+escapeHTML(p.category)+' · '+p.id+'</p><h3>'+escapeHTML(p.name)+'</h3></div><span data-price="'+p.id+'">'+precio(p)+'</span></div><p class="product-copy">'+escapeHTML(p.description)+'</p><p class="product-stock">'+custom+'</p>'+opciones+accion+'</div></article>';
+  return '<article class="real-piece-card'+(!p.image?' text-product':'')+'" data-id="'+p.id+'">'+image+galeria+'<div class="product-body"><div class="product-tags"><span class="stock-tag '+estado+'">'+stock+'</span>'+(p.fabricAvailable?'<span class="stock-tag material">Tela disponible · Bajo pedido</span>':'')+(p.unique?'<span class="stock-tag unique">Pieza única</span>':'')+'</div><div class="real-piece-info"><div><p>'+escapeHTML(p.category)+' · '+p.id+'</p><h3>'+escapeHTML(p.name)+'</h3></div><span data-price="'+p.id+'">'+precio(p)+'</span></div><p class="product-copy">'+escapeHTML(p.description)+'</p>'+(p.size?'<p class="product-stock">'+escapeHTML(p.size)+'</p>':'')+(p.leadTime?'<p class="product-stock">'+escapeHTML(p.leadTime)+'</p>':'')+'<p class="product-stock">'+custom+'</p>'+opciones+accion+'</div></article>';
 }
 const root = document.getElementById("catalogProducts");
 const filtro = document.getElementById("catalogFilter");
