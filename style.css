@@ -2215,3 +2215,5 @@ html { scroll-padding-top: 104px; }
 .product-gallery span { margin-right: auto; }
 .product-gallery button { width: 44px; height: 44px; border: 1px solid #c7b9a4; background: #fffdfa; color: #282521; font: inherit; cursor: pointer; }
 .product-gallery button[aria-pressed="true"] { background: #282521; color: white; border-color: #282521; }
+
+.stock-tag.material { color: #4c543b; background: #e6e9d9; }

@@ -1,5 +1,6 @@
 // CATÁLOGO GOD PUN — edita aquí precios, fotos, opciones y stock.
-// stock: null = por confirmar, 0 = agotado, 1 o más = unidades disponibles.
+// stock: null = piezas terminadas por confirmar, 0 = sin piezas terminadas, 1 o más = unidades listas.
+// fabricAvailable: true = tela disponible para confeccionar bajo pedido. Independiente del stock terminado.
 // custom: "sí", "no" o "consultar". Los precios están expresados en COP.
 const PRODUCTOS = [
   {
@@ -89,6 +90,24 @@ const PRODUCTOS = [
     "stock": null,
     "custom": "consultar",
     "description": "Cosmetiquera artesanal de cuero negro. Explora las tres vistas para conocer la pieza."
+  },
+  {
+    "id": "GP-RP-001",
+    "group": "rinoneras",
+    "name": "Pana militar",
+    "category": "Riñonera",
+    "image": "images/rinoneras/GP-RP-001-01.jpg",
+    "gallery": [
+      "images/rinoneras/GP-RP-001-01.jpg",
+      "images/rinoneras/GP-RP-001-02.jpg",
+      "images/rinoneras/GP-RP-001-03.jpg"
+    ],
+    "price": 70000,
+    "customPrice": 80000,
+    "stock": null,
+    "fabricAvailable": true,
+    "custom": "sí",
+    "description": "Riñonera de pana labrada estilo militar. Tenemos tela disponible para confeccionar una nueva pieza, con o sin personalización."
   }
 ];
 const GRUPOS = [
@@ -106,14 +125,15 @@ function mensaje(p,personalizado=false) {
   return "Hola, God Pun. Me interesa "+p.category+" "+p.name+" ("+p.id+")"+opcion+". ¿Me confirmas disponibilidad, precio final y entrega?"+(!p.image?" ¿Me compartes una foto?":"");
 }
 function tarjeta(p) {
-  const stock=p.stock===null?"Disponibilidad por confirmar":p.stock===0?"Agotado":p.stock===1?"1 unidad disponible":p.stock+" unidades disponibles";
-  const estado=p.stock===0?"sold":p.stock===null?"check":"available";
-  const custom=p.custom==="sí"?"Personalizable":p.custom==="no"?"Sin personalización":"Personalización según referencia";
+  const stock=p.stock===null?(p.fabricAvailable?"Stock terminado por confirmar":"Disponibilidad por confirmar"):p.stock===0?(p.fabricAvailable?"Sin piezas terminadas":"Agotado"):p.stock===1?"1 unidad lista":p.stock+" unidades listas";
+  const estado=p.stock===0&&!p.fabricAvailable?"sold":p.stock>0?"available":"check";
+  const permitePedir=p.stock!==0 || p.fabricAvailable;
+  const custom=p.custom==="sí"?"Personalización antes de confeccionar · Máx. 4 días":p.custom==="no"?"Sin personalización":"Consultar posibilidad de personalización";
   const image=p.image ? '<a class="real-piece-image" href="'+encodeURI(p.image)+'" target="_blank" rel="noopener" aria-label="Ampliar foto de '+escapeHTML(p.name)+'"><img src="'+encodeURI(p.image)+'" alt="'+escapeHTML(p.category+" "+p.name)+'" loading="lazy" decoding="async"></a>' : "";
   const galeria=p.gallery && p.gallery.length>1 ? '<div class="product-gallery" role="group" aria-label="Vistas de '+escapeHTML(p.name)+'"><span>Vistas</span>'+p.gallery.map((foto,i)=>'<button type="button" data-gallery="'+p.id+'" data-view="'+i+'" aria-label="Mostrar vista '+(i+1)+'" aria-pressed="'+(i===0)+'">'+(i+1)+'</button>').join("")+'</div>' : "";
-  const opciones=p.customPrice && p.stock!==0 ? '<label class="product-option">Elige tu versión<select data-product="'+p.id+'" aria-label="Versión de '+escapeHTML(p.name)+'"><option value="base">Sin personalización · '+moneda(p.price)+'</option><option value="custom">Personalizada · '+moneda(p.customPrice)+'</option></select></label>' : "";
-  const accion=p.stock===0 ? '<span class="product-sold">Pieza agotada</span>' : '<a class="real-piece-link" data-order="'+p.id+'" href="'+enlace(mensaje(p))+'" target="_blank" rel="noopener">'+(!p.image?"Solicitar foto y disponibilidad":p.stock===null?"Consultar y pedir":"Pedir por WhatsApp")+'</a>';
-  return '<article class="real-piece-card'+(!p.image?' text-product':'')+'" data-id="'+p.id+'">'+image+galeria+'<div class="product-body"><div class="product-tags"><span class="stock-tag '+estado+'">'+stock+'</span>'+(p.unique?'<span class="stock-tag unique">Pieza única</span>':'')+'</div><div class="real-piece-info"><div><p>'+escapeHTML(p.category)+' · '+p.id+'</p><h3>'+escapeHTML(p.name)+'</h3></div><span data-price="'+p.id+'">'+precio(p)+'</span></div><p class="product-copy">'+escapeHTML(p.description)+'</p><p class="product-stock">'+custom+'</p>'+opciones+accion+'</div></article>';
+  const opciones=p.customPrice && permitePedir ? '<label class="product-option">Elige tu versión<select data-product="'+p.id+'" aria-label="Versión de '+escapeHTML(p.name)+'"><option value="base">Sin personalización · '+moneda(p.price)+'</option><option value="custom">Personalizada · '+moneda(p.customPrice)+'</option></select></label>' : "";
+  const accion=!permitePedir ? '<span class="product-sold">Pieza agotada</span>' : '<a class="real-piece-link" data-order="'+p.id+'" href="'+enlace(mensaje(p))+'" target="_blank" rel="noopener">'+(!p.image?"Solicitar foto y disponibilidad":p.fabricAvailable?"Pedir bajo pedido":p.stock===null?"Consultar y pedir":"Pedir por WhatsApp")+'</a>';
+  return '<article class="real-piece-card'+(!p.image?' text-product':'')+'" data-id="'+p.id+'">'+image+galeria+'<div class="product-body"><div class="product-tags"><span class="stock-tag '+estado+'">'+stock+'</span>'+(p.fabricAvailable?'<span class="stock-tag material">Tela disponible · Bajo pedido</span>':'')+(p.unique?'<span class="stock-tag unique">Pieza única</span>':'')+'</div><div class="real-piece-info"><div><p>'+escapeHTML(p.category)+' · '+p.id+'</p><h3>'+escapeHTML(p.name)+'</h3></div><span data-price="'+p.id+'">'+precio(p)+'</span></div><p class="product-copy">'+escapeHTML(p.description)+'</p><p class="product-stock">'+custom+'</p>'+opciones+accion+'</div></article>';
 }
 const root = document.getElementById("catalogProducts");
 const filtro = document.getElementById("catalogFilter");
@@ -122,7 +142,7 @@ if (root && filtro) {
   function filtrar() {
     let n=0;
     for(const p of PRODUCTOS) {
-      const mostrar=filtro.value==="all" || (filtro.value==="available" && p.stock>0) || (filtro.value==="unique" && p.unique) || (filtro.value==="custom" && p.custom!=="no" && p.stock!==0);
+      const mostrar=filtro.value==="all" || (filtro.value==="available" && p.stock>0) || (filtro.value==="unique" && p.unique) || (filtro.value==="custom" && p.custom==="sí" && (p.stock!==0 || p.fabricAvailable));
       const card=root.querySelector('[data-id="'+p.id+'"]');
       card.hidden=!mostrar;
       if(mostrar) n++;
