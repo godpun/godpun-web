@@ -94,22 +94,22 @@ const PRODUCTOS = [
     "description": "Cosmetiquera artesanal de cuero negro. Explora las tres vistas para conocer la pieza."
   },
   {
-    "id": "GP-RP-001",
+    "id": "GP-RT-001",
     "group": "rinoneras",
-    "name": "Pana militar",
+    "name": "Militar",
     "category": "Riñonera",
-    "image": "images/rinoneras/GP-RP-001-01.jpg",
+    "image": "images/rinoneras/GP-RT-001-01.jpg",
     "gallery": [
-      "images/rinoneras/GP-RP-001-01.jpg",
-      "images/rinoneras/GP-RP-001-02.jpg",
-      "images/rinoneras/GP-RP-001-03.jpg"
+      "images/rinoneras/GP-RT-001-01.jpg",
+      "images/rinoneras/GP-RT-001-02.jpg",
+      "images/rinoneras/GP-RT-001-03.jpg"
     ],
     "price": 70000,
     "customPrice": 80000,
     "stock": null,
     "fabricAvailable": true,
     "custom": "sí",
-    "description": "Riñonera de pana labrada estilo militar. Tenemos tela disponible para confeccionar una nueva pieza, con o sin personalización."
+    "description": "Riñonera en tela estilo militar. Tenemos tela disponible para confeccionar una nueva pieza, con o sin personalización."
   },
   {
     "id": "GP-CC-002",
