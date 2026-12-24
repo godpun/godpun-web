@@ -136,13 +136,14 @@ const PRODUCTOS = [
     "name": "Celeste",
     "category": "Cosmetiquera",
     "image": "images/cosmetiqueras/GP-CT-001-01.jpg",
+    "gallery": ["images/cosmetiqueras/GP-CT-001-01.jpg","images/cosmetiqueras/GP-CT-COL-001-01.jpg","images/cosmetiqueras/GP-CT-COL-001-02.jpg"],
     "price": 60000,
     "customPrice": 70000,
     "customLabel": "Con nombre o frase",
     "stock": null,
     "fabricAvailable": true,
     "custom": "sí",
-    "description": "Cosmetiquera artesanal en color celeste. Tela disponible para confeccionar tu pieza con o sin personalización."
+    "description": "Cosmetiquera artesanal en color celeste. Tela disponible para confeccionar tu pieza. Las vistas 2 y 3 muestran ambos colores sin personalizar. Precio por unidad."
   },
   {
     "id": "GP-CT-002",
@@ -150,13 +151,14 @@ const PRODUCTOS = [
     "name": "Palo rosa",
     "category": "Cosmetiquera",
     "image": "images/cosmetiqueras/GP-CT-002-01.jpg",
+    "gallery": ["images/cosmetiqueras/GP-CT-002-01.jpg","images/cosmetiqueras/GP-CT-COL-001-01.jpg","images/cosmetiqueras/GP-CT-COL-001-02.jpg"],
     "price": 60000,
     "customPrice": 70000,
     "customLabel": "Con nombre o frase",
     "stock": null,
     "fabricAvailable": true,
     "custom": "sí",
-    "description": "Cosmetiquera artesanal en color palo rosa. Tela disponible para confeccionar tu pieza con o sin personalización."
+    "description": "Cosmetiquera artesanal en color palo rosa. Tela disponible para confeccionar tu pieza. Las vistas 2 y 3 muestran ambos colores sin personalizar. Precio por unidad."
   }
 ];
 const GRUPOS = [
