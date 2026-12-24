@@ -6,38 +6,38 @@ const PRODUCTOS = [
   {
     "id": "GP-R01",
     "group": "rinoneras",
-    "name": "Diseño 01",
+    "name": "Nara Baby · Negra",
     "image": "images/rinoneras/IMG_3141a.jpg",
     "category": "Riñonera",
     "price": 70000,
     "from": true,
     "stock": null,
     "custom": "consultar",
-    "description": "Riñonera artesanal God Pun, referencia 01."
+    "description": "Ejemplo de un pedido personalizado. Consulta disponibilidad de material para confeccionar la tuya."
   },
   {
     "id": "GP-R02",
     "group": "rinoneras",
-    "name": "Diseño 02",
+    "name": "Nara Baby · Marrón",
     "image": "images/rinoneras/IMG_9839abb.jpg",
     "category": "Riñonera",
     "price": 70000,
     "from": true,
     "stock": null,
     "custom": "consultar",
-    "description": "Riñonera artesanal God Pun, referencia 02."
+    "description": "Ejemplo de un pedido personalizado. Consulta disponibilidad de material para confeccionar la tuya."
   },
   {
     "id": "GP-R03",
     "group": "rinoneras",
-    "name": "Diseño 03",
+    "name": "Nara Baby · Caqui",
     "image": "images/rinoneras/IMG_9843a.jpg",
     "category": "Riñonera",
     "price": 70000,
     "from": true,
     "stock": null,
     "custom": "consultar",
-    "description": "Riñonera artesanal God Pun, referencia 03."
+    "description": "Ejemplo de un pedido personalizado. Consulta disponibilidad de material para confeccionar la tuya."
   },
   {
     "id": "GP-S01",
