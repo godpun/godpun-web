@@ -2246,3 +2246,21 @@ html { scroll-padding-top: 104px; }
 @media (max-width: 600px) {
   #rinoneras .real-pieces-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
 }
+
+/* God Pun Studio — producto digital independiente del inventario físico */
+.studio { display:grid; grid-template-columns:minmax(0, .85fr) minmax(0, 1fr); align-items:center; gap:clamp(35px,6vw,90px); padding:clamp(48px,7vw,100px) 7vw; background:#eee7dc; }
+.studio-cover { display:flex; justify-content:center; align-items:center; min-width:0; }
+.studio-cover img { display:block; width:min(100%,380px); height:auto; border:1px solid #d8cdbd; box-shadow:0 18px 45px rgba(50,39,23,.13); }
+.studio-content { max-width:650px; min-width:0; color:#282521; }
+.studio-content h2 { font-family:"Cormorant Garamond", Georgia, serif; font-weight:400; font-size:clamp(40px,5vw,66px); line-height:1.05; margin:9px 0 9px; }
+.studio-content h3 { font-family:"Cormorant Garamond", Georgia, serif; font-size:clamp(24px,3vw,33px); font-weight:400; margin:0 0 17px; }
+.studio-content > p:not(.section-label):not(.studio-price):not(.studio-note) { font-size:16px; line-height:1.75; color:#5b5348; }
+.studio-features { list-style:none; padding:0; margin:22px 0; display:grid; gap:11px; }
+.studio-features li { padding-left:16px; position:relative; color:#5b5348; font-size:15px; line-height:1.55; }
+.studio-features li::before { content:""; position:absolute; left:0; top:9px; width:6px; height:6px; background:#8e744d; border-radius:50%; }
+.studio-price { margin:24px 0 18px; display:grid; gap:4px; }
+.studio-price span { color:#6b573a; font-size:13px; }
+.studio-price strong { color:#282521; font-size:29px; font-weight:600; line-height:1.15; }
+.studio-buy { display:inline-flex; justify-content:center; min-height:48px; }
+.studio-note { font-size:13px; color:#61594d; line-height:1.6; margin:13px 0 0; max-width:480px; }
+@media(max-width:760px){.studio{grid-template-columns:1fr;gap:32px;padding:48px 6vw}.studio-cover img{width:min(100%,300px)}.studio-buy{width:100%}.studio-content h2{font-size:44px}}
