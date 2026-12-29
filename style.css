@@ -2278,3 +2278,25 @@ html { scroll-padding-top: 104px; }
 .variant-note { font-size:12px; line-height:1.5; margin:0; color:#655d50; }
 #gorras .real-piece-image, #totebags .real-piece-image { aspect-ratio:4/5; }
 #gorras .real-piece-image img, #totebags .real-piece-image img { object-fit:contain; }
+
+/* Catálogo compacto, búsqueda y atención al cliente */
+.catalog-search-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.catalog-controls input[type="search"]{font:inherit;color:#282521;background:#fffdfa;border:1px solid #c7b9a4;padding:10px 12px;min-height:44px;flex:1 1 230px;max-width:320px;min-width:0}
+.real-pieces-grid,#rinoneras .real-pieces-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:1000px;gap:22px}
+#rinoneras .product-body{padding:18px}
+.product-gallery{flex-wrap:wrap}
+.shop-help{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1fr);gap:clamp(28px,6vw,88px);padding:clamp(48px,6vw,85px) 7vw;background:#fffdfa;color:#282521}
+.help-intro h2,.welcome-bonus h2{font:400 clamp(34px,4vw,54px)/1.12 "Cormorant Garamond",Georgia,serif;margin:0 0 16px}
+.help-intro p,.help-questions p,.welcome-bonus p{font-size:15px;line-height:1.65;color:#61594d;margin:0}
+.help-intro a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.help-questions details{border-top:1px solid #ddd4c7;padding:15px 0}
+.help-questions details:last-child{border-bottom:1px solid #ddd4c7}
+.help-questions summary{cursor:pointer;font-weight:500;font-size:15px;line-height:1.5;min-height:28px}
+.help-questions p{padding:10px 0 0}
+.welcome-bonus{background:#eae2d5;padding:clamp(40px,6vw,80px) 7vw;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:clamp(24px,6vw,90px);align-items:center;color:#282521}
+.welcome-bonus-action .button{display:inline-flex;min-height:48px;align-items:center;justify-content:center;max-width:100%}
+.welcome-bonus-action p{font-size:12px;margin-top:13px;max-width:480px}
+.footer-links{flex-wrap:wrap;gap:20px 30px;margin:36px 0}
+.footer-links a{font-size:12px;letter-spacing:.4px;text-transform:none}
+@media(max-width:760px){.shop-help,.welcome-bonus{grid-template-columns:1fr;padding:45px 6vw}.welcome-bonus-action .button{width:100%}.catalog-controls input[type="search"]{flex-basis:100%;max-width:none}}
+@media(max-width:600px){.real-pieces-grid,#rinoneras .real-pieces-grid{grid-template-columns:minmax(0,1fr)}.footer-links{display:grid;grid-template-columns:1fr 1fr;gap:18px}}

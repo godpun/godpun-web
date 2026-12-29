@@ -9,13 +9,13 @@
 
     <title>God Pun | Accesorios hechos a mano en Colombia</title>
 
-    <meta name="description" content="Riñoneras, cosmetiqueras, gorras, tote bags y sets de viaje de God Pun. Diseños con intención y opciones de personalización.">
+    <meta name="description" content="Riñoneras, cosmetiqueras, gorras, neceseres de cuero, tote bags y sets de viaje de God Pun. Diseños con intención y opciones de personalización.">
     <meta property="og:title" content="God Pun | Accesorios con intención">
     <meta property="og:description" content="Piezas hechas a mano, diseñadas para acompañarte. Descubre el catálogo God Pun.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://godpun.github.io/godpun-web/">
 
-    <link rel="stylesheet" href="style.css?v=20261229-01">
+    <link rel="stylesheet" href="style.css?v=20261229-03">
 
 </head>
 
@@ -142,7 +142,7 @@
                 <a href="#rinoneras" class="category-pill">Riñoneras</a>
                 <a href="#sets" class="category-pill">Sets y accesorios</a>
                 <a href="#cosmetiqueras" class="category-pill">Cosmetiqueras</a>
-                <a href="#cuero" class="category-pill">Cuero</a>
+                <a href="#cuero" class="category-pill">Neceseres de cuero</a>
                 <a href="#gorras" class="category-pill">Gorras</a>
                 <a href="#totebags" class="category-pill">Tote bags</a>
                 <a href="#coleccion" data-catalog-filter="available" class="category-pill">Stock disponible</a>
@@ -150,6 +150,8 @@
                 <a href="#studio" class="category-pill">Patrones digitales</a>
             </nav>
             <div class="catalog-controls">
+                <label class="catalog-search-label" for="catalogSearch">Buscar producto</label>
+                <input id="catalogSearch" type="search" placeholder="Ej. neceser, gorra, jean" autocomplete="off">
                 <label for="catalogFilter">Mostrar</label>
                 <select id="catalogFilter">
                     <option value="all">Todas las piezas</option>
@@ -164,7 +166,7 @@
                 <noscript><p>Consulta nuestras piezas por <a href="https://wa.me/573018967968">WhatsApp</a> para ver fotos, precios y disponibilidad.</p></noscript>
             </div>
             <div class="catalog-empty" id="catalogEmpty" hidden>
-              <p>Por ahora no hay piezas con este filtro. Consulta por WhatsApp para conocer las opciones.</p>
+              <p>No encontramos piezas con estos criterios. Consulta por WhatsApp para conocer las opciones.</p>
               <a class="button" href="https://wa.me/573018967968?text=Hola%2C%20God%20Pun.%20Quiero%20consultar%20el%20stock%20disponible." target="_blank" rel="noopener">Consultar disponibilidad</a>
             </div>
             <div class="special-project" id="personaliza">
@@ -275,6 +277,21 @@
              CONTACTO
         ========================== -->
 
+        <section class="shop-help" id="ayuda" aria-labelledby="help-title">
+            <div class="help-intro"><h2 id="help-title">Antes de elegir tu pieza.</h2><p>¿Tienes otra pregunta? <a href="https://wa.me/573018967968" target="_blank" rel="noopener">Conversemos por WhatsApp.</a></p></div>
+            <div class="help-questions">
+                <details><summary>¿Cómo sé si una pieza está disponible?</summary><p>Las piezas listas para entregar aparecen identificadas en el catálogo. Si la disponibilidad está por confirmar, consúltanos antes de pagar.</p></details>
+                <details><summary>¿Cuánto tarda mi pedido?</summary><p>Coordinamos la entrega de las piezas en stock. En las piezas bajo pedido, confirmamos el plazo de elaboración según el diseño y los materiales. El tiempo y costo de envío se acuerdan por separado.</p></details>
+                <details><summary>¿Cómo puedo personalizar mi accesorio?</summary><p>Elige el modelo y las opciones de personalización en su ficha. Confirma el nombre, las iniciales o el diseño, según las posibilidades de cada pieza, antes de confeccionar.</p></details>
+                <details><summary>¿Cómo pago mi pedido?</summary><p>Te compartimos las opciones y las instrucciones de pago por WhatsApp después de confirmar el producto, el valor total y la entrega. Esta página no realiza cobros.</p></details>
+                <details><summary>¿Cómo solicito asistencia después de comprar?</summary><p>Escríbenos con la referencia del pedido y cuéntanos qué pasó. Te ayudaremos a gestionar tu solicitud.</p></details>
+            </div>
+        </section>
+        <section class="welcome-bonus" id="club" aria-labelledby="club-title">
+            <div><h2 id="club-title">Un detalle para ti: 10% menos.</h2><p>Suscríbete a las novedades de God Pun y reclama tu bono del 10% para tu próxima compra.</p></div>
+            <div class="welcome-bonus-action"><a class="button" href="https://wa.me/573018967968?text=Hola%2C%20God%20Pun.%20Quiero%20suscribirme%20a%20las%20novedades%20por%20WhatsApp%20y%20reclamar%20mi%20bono%20del%2010%25.%20Autorizo%20que%20me%20contacten%20por%20este%20medio%20con%20novedades%20y%20ofertas%3B%20s%C3%A9%20que%20puedo%20dejar%20de%20recibirlas%20cuando%20quiera." target="_blank" rel="noopener">Suscribirme y reclamar mi bono</a>
+            <p>Registro y bono por WhatsApp, con confirmación de God Pun. Un bono por persona, válido en productos físicos del catálogo; no acumulable ni aplicable al envío. Puedes cancelar la suscripción en cualquier momento.</p></div>
+        </section>
         </main>
 
     <!-- =========================
@@ -309,7 +326,8 @@
             <a href="historia.html">Nuestra historia</a>
 
             <a href="#studio">Patrones digitales</a>
-
+            <a href="#ayuda">Preguntas frecuentes</a>
+            <a href="#club">Bono de bienvenida</a>
             <a href="#mensaje">
                 El mensaje
             </a>
@@ -336,7 +354,7 @@
 
 
     <script src="script.js?v=20261223-16"></script>
-    <script src="catalogo.js?v=20261229-02"></script>
+    <script src="catalogo.js?v=20261229-03"></script>
 
 </body>
 

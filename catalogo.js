@@ -92,20 +92,20 @@ const PRODUCTOS = [
   {
     "id": "GP-MC-001",
     "group": "cuero",
-    "name": "Negra labrada",
+    "name": "Negro labrado",
     "image": "images/cuero/GP-MC-001-01.jpg",
     "gallery": [
       "images/cuero/GP-MC-001-01.jpg",
       "images/cuero/GP-MC-001-02.jpg",
       "images/cuero/GP-MC-001-03.jpg"
     ],
-    "category": "Bolso cruzado de cuero",
+    "category": "Neceser de cuero",
     "price": 140000,
     "stock": null,
     "size": "Medidas por confirmar",
     "leadTime": "Plazo de confección: confirmar antes de pagar.",
     "custom": "consultar",
-    "description": "Bolso cruzado artesanal en cuero negro con acabado labrado."
+    "description": "Neceser artesanal en cuero negro con acabado labrado."
   },
   {
     "id": "GP-RT-001",
@@ -128,8 +128,8 @@ const PRODUCTOS = [
   {
     "id": "GP-MC-002",
     "group": "cuero",
-    "name": "Marrón lisa",
-    "category": "Bolso cruzado de cuero",
+    "name": "Marrón liso",
+    "category": "Neceser de cuero",
     "image": "images/cuero/GP-MC-002-01.jpg",
     "gallery": [
       "images/cuero/GP-MC-002-01.jpg",
@@ -142,7 +142,7 @@ const PRODUCTOS = [
     "custom": "sí",
     "size": "Medidas por confirmar",
     "leadTime": "Plazo de confección: confirmar antes de pagar.",
-    "description": "Bolso cruzado artesanal en cuero marrón de acabado liso. La última vista muestra un ejemplo de personalización."
+    "description": "Neceser artesanal en cuero marrón de acabado liso. La última vista muestra un ejemplo de personalización."
   },
   {
     "id": "GP-CT-001",
@@ -264,7 +264,7 @@ const GRUPOS = [
  {id:"rinoneras",name:"Riñoneras",description:"Libertad para moverte. Piezas prácticas con carácter propio."},
  {id:"sets",name:"Sets y accesorios",description:"Todo en su lugar, para que disfrutes el camino."},
  {id:"cosmetiqueras",name:"Cosmetiqueras",description:"Pequeñas piezas que hacen la diferencia."},
- {id:"cuero",name:"Bolsos cruzados de cuero",description:"Piezas de acabado liso o labrado."},
+ {id:"cuero",name:"Neceseres de cuero",description:"Piezas de acabado liso o labrado."},
  {id:"gorras",name:"Gorras",description:"Un esencial con el monograma GP. Elige tu combinación de colores."},
  {id:"totebags",name:"Tote bags",description:"Diseños con intención para acompañarte todos los días."}
 ];
@@ -299,12 +299,17 @@ function tarjeta(p) {
 }
 const root = document.getElementById("catalogProducts");
 const filtro = document.getElementById("catalogFilter");
+const busqueda = document.getElementById("catalogSearch");
+const normalizar = s => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
 if (root && filtro) {
   root.innerHTML=GRUPOS.map(g=>'<section class="catalog-group" id="'+g.id+'" aria-labelledby="heading-'+g.id+'"><div class="catalog-group-heading"><div><h2 id="heading-'+g.id+'">'+g.name+'</h2><p class="catalog-group-copy">'+g.description+'</p></div></div><div class="real-pieces-grid">'+PRODUCTOS.filter(p=>p.group===g.id).map(tarjeta).join("")+'</div></section>').join("");
   function filtrar() {
     let n=0;
     for(const p of PRODUCTOS) {
-      const mostrar=filtro.value==="all" || (filtro.value==="available" && p.stock>0) || (filtro.value==="material" && p.fabricAvailable) || (filtro.value==="unique" && p.unique) || (filtro.value==="custom" && p.custom==="sí" && (p.stock!==0 || p.fabricAvailable));
+      const coincideFiltro=filtro.value==="all" || (filtro.value==="available" && p.stock>0) || (filtro.value==="material" && p.fabricAvailable) || (filtro.value==="unique" && p.unique) || (filtro.value==="custom" && p.custom==="sí" && (p.stock!==0 || p.fabricAvailable));
+      const palabras=normalizar(busqueda?.value||"").split(/\s+/).filter(Boolean);
+      const contenido=normalizar([p.id,p.name,p.category,p.description,GRUPOS.find(g=>g.id===p.group)?.name,...(p.variants||[]).flatMap(g=>g.options.map(o=>o.name))].join(" "));
+      const mostrar=coincideFiltro && palabras.every(palabra=>contenido.includes(palabra));
       const card=root.querySelector('[data-id="'+p.id+'"]');
       card.hidden=!mostrar;
       if(mostrar) n++;
@@ -317,7 +322,8 @@ if (root && filtro) {
     document.getElementById("catalogResult").textContent=n+" "+(n===1?"pieza":"piezas");
   }
   filtro.addEventListener("change",filtrar);
-  document.querySelectorAll(".catalog-categories a").forEach(a=>a.addEventListener("click",()=>{filtro.value=a.dataset.catalogFilter || "all";filtrar();}));
+  busqueda?.addEventListener("input",filtrar);
+  document.querySelectorAll(".catalog-categories a").forEach(a=>a.addEventListener("click",()=>{filtro.value=a.dataset.catalogFilter || "all";if(busqueda) busqueda.value="";filtrar();}));
   function mostrarVista(card,p,i) {
     if(!p?.gallery?.[i]) return;
     const link=card.querySelector(".real-piece-image");
