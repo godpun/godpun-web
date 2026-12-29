@@ -2264,3 +2264,17 @@ html { scroll-padding-top: 104px; }
 .studio-buy { display:inline-flex; justify-content:center; min-height:48px; }
 .studio-note { font-size:13px; color:#61594d; line-height:1.6; margin:13px 0 0; max-width:480px; }
 @media(max-width:760px){.studio{grid-template-columns:1fr;gap:32px;padding:48px 6vw}.studio-cover img{width:min(100%,300px)}.studio-buy{width:100%}.studio-content h2{font-size:44px}}
+
+/* Variantes de gorras: controles táctiles y nombres visibles */
+.product-variants { display:grid; gap:14px; margin:8px 0 12px; }
+.variant-group { display:grid; gap:6px; }
+.variant-label { margin:0; color:#615b50; font-size:13px; line-height:1.4; }
+.variant-label strong { color:#282521; font-weight:600; }
+.swatches { display:flex; flex-wrap:wrap; gap:7px; }
+.swatch { display:inline-flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; min-width:48px; min-height:52px; padding:5px 6px; border:1px solid transparent; border-radius:5px; color:#514a3e; background:transparent; font:inherit; font-size:11px; cursor:pointer; }
+.swatch-dot { width:24px; height:24px; border-radius:50%; background:var(--swatch); border:1px solid #b9b1a5; box-shadow:0 0 0 2px #fffdfa; }
+.swatch[aria-pressed="true"] { border-color:#877558; background:#f9f5ed; color:#282521; }
+.swatch:focus-visible { outline:2px solid #877558; outline-offset:2px; }
+.variant-note { font-size:12px; line-height:1.5; margin:0; color:#655d50; }
+#gorras .real-piece-image, #totebags .real-piece-image { aspect-ratio:4/5; }
+#gorras .real-piece-image img, #totebags .real-piece-image img { object-fit:contain; }
