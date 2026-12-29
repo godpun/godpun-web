@@ -2221,7 +2221,7 @@ html { scroll-padding-top: 104px; }
 /* Identidad visible y portada editorial */
 .header .brand { display: inline-flex; align-items: center; gap: 12px; flex-shrink: 0; text-decoration: none; }
 .brand-mark { width: 64px; height: 68px; position: relative; display: block; overflow: hidden; flex-shrink: 0; }
-.header .brand .brand-mark img { position: absolute; left: 50%; top: 50%; width: 118px; height: auto; max-width: none; max-height: none; transform: translate(-50%,-50%); filter: brightness(.68) saturate(1.14); }
+.header .brand .brand-mark img { position: absolute; left: 50%; top: 50%; width: 118px; height: auto; max-width: none; max-height: none; transform: translate(-50%,-50%); filter: contrast(1.2); mix-blend-mode: multiply; }
 .brand-wordmark { color: #282521; font-family: "Cormorant Garamond", Georgia, serif; font-size: 23px; font-weight: 500; letter-spacing: 3px; line-height: 1; white-space: nowrap; }
 .hero { grid-template-columns: 42% 58%; min-height: 0; }
 .hero-content { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: clamp(32px,4vw,68px); }
@@ -2328,3 +2328,6 @@ html:has(.home-page){scroll-padding-top:calc(36px + 82px + 14px)}
 @media(max-width:1100px){.home-page .navigation{gap:13px}.home-page .navigation a{font-size:11px}.home-page .header{padding:0 3vw}.home-page .header .brand-mark{display:none}}
 @media(max-width:900px){.home-page{--home-header-height:70px}.home-page .header{grid-template-columns:44px minmax(0,1fr) 44px;gap:8px;padding:0 5vw}.home-page .header .brand{grid-column:2;grid-row:1}.home-page .header .brand-mark{display:block;width:38px;height:48px}.home-page .header .brand-mark img{width:83px}.home-page .brand-wordmark{font-size:31px;letter-spacing:2px}.home-page .navigation{display:none}.home-page .menu-button{grid-column:3;grid-row:1;display:grid;align-content:center;justify-items:center;min-height:44px;width:44px}.home-page .mobile-menu{padding:calc(var(--home-top) + 24px) 20px 25px;justify-content:flex-start;gap:18px}.home-page .mobile-menu a{font-size:25px}.home-page .hero{grid-template-columns:1fr}.home-page .hero-content{align-items:center;text-align:center;padding:34px 6vw 32px}.home-page .hero h1{font-size:clamp(64px,10vw,100px);margin-bottom:12px}.home-page .hero-tagline{font-size:clamp(25px,4vw,34px);margin-bottom:10px}.home-page .hero-description{font-size:14px;margin:0 0 21px;max-width:390px}.home-page .hero-image{aspect-ratio:3/2;height:auto;min-height:0}.home-page .hero-image img{height:100%}html:has(.home-page){scroll-padding-top:calc(36px + 70px + 12px)}}
 @media(max-width:420px){.home-page .announcement-bar{font-size:10px;gap:10px;letter-spacing:0}.home-page .brand-wordmark{font-size:27px}.home-page .hero h1{font-size:clamp(53px,14vw,65px)}.home-page .hero-content{padding:29px 6vw 28px}.home-page .hero-image{aspect-ratio:5/4}}
+
+/* Preserve the original gold monogram; blend the light paper tone into the header. */
+.header .brand-mark{mix-blend-mode:multiply}
